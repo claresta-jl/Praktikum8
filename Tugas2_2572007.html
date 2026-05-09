@@ -1,0 +1,117 @@
+<!--2572007 - Claresta Jesslyn Lokanata-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI - 2572007</title> 
+    <style>
+        * {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .form {
+            margin: 5px;
+        }
+        .result {
+            border: 1px solid gray;
+            margin: 10px;
+            padding: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kalkulator BMI</h1>
+    <div class="form">
+        <p>Jenis Kelamin:
+        <select id="gender">
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+        </select></p>
+    </div>
+
+    <div class="form">
+        <p>Umur (tahun):
+        <input type="number" id="age"></p>
+    </div>
+
+    <div class="form">
+        <p>Tinggi Badan (cm):
+        <input type="number" id="height"></p>
+    </div>
+
+    <div class="form">
+        <p>Berat Badan (kg):
+        <input type="number" id="weight"></p>
+    </div>
+
+    <div class="form">
+        <button onclick="hitungBMI()">Hitung BMI</button> 
+        <button onclick="reset()">Reset</button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Hasil BMI Anda</h2>
+        <p>BMI: <span id="bmi-value"></span></p>
+        <p>Kategori: <span id="bmi-category"></span></p>
+        <p id="bmi-desc"></p>
+    </div>
+
+    <h3>Kategori BMI</h3>
+    <ul>
+        <li>Kekurangan Berat Badan: < 18.5</li>
+        <li>Normal: 18.5 - 24.9</li>
+        <li>Kelebihan Berat Badan: 25.0 - 29.9</li>
+        <li>Obesitas: &ge; 30.0</li>
+    </ul>
+
+    <script>
+        function hitungBMI() {
+            const age = document.getElementById("age").value;
+            const heightCm = parseFloat(document.getElementById("height").value);
+            const weight = parseFloat(document.getElementById("weight").value);
+
+            if (!age || !heightCm || !weight) {
+                alert("Mohon masukkan data yang lengkap!");
+                return;
+            }
+
+            const heightInMeter = heightCm / 100;
+            const bmi = weight / (heightInMeter * heightInMeter);
+            const bmifix = bmi.toFixed(1);
+
+            let category = "";
+            let desc = "";
+
+            if (bmi < 18.5) {
+                category = "Kekurangan Berat Badan";
+                desc = "Berat badan kamu kurang dari ideal. Pertimbangkan pola makan bergizi untuk menaikkan berat badan secara sehat.";
+            } 
+            else if (bmi >= 18.5 && bmi <= 24.9) {
+                category = "Normal";
+                desc = "Selamat! Berat badan kamu ideal. Pertahankan dengan pola makan segat dan olah raga rutin.";
+            } 
+            else if (bmi >= 25.0 && bmi <= 29.9) {
+                category = "Kelebihan Berat Badan";
+                desc = "Berat badan kamu sedikit di atas ideal. Mulai perbaiki pola makan dan tingkatkan aktivitas fisik.";
+            } 
+            else {
+                category = "Obesitas";
+                desc = "Berat badan kamu jauh di atas ideal. Segera konsultasikan dengan dokter atau ahli gizi.";
+            }
+
+            document.getElementById("bmi-value").textContent = bmifix;
+            document.getElementById("bmi-category").textContent = category;
+            document.getElementById("bmi-desc").textContent = desc;
+            document.getElementById("result").style.display = "block";
+        }
+
+        function reset() {
+            document.getElementById("age").value = "";
+            document.getElementById("height").value = "";
+            document.getElementById("weight").value = "";
+            document.getElementById("result").style.display = "none";
+        }
+    </script>
+</body>
+</html>

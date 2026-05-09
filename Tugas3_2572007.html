@@ -1,0 +1,168 @@
+<!--2572007 - Claresta Jesslyn Lokanata-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SettingWeb - 2572007</title> <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        #output-text {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .description-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .desc-title {
+            color: #2e7d32;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .desc-text {
+            font-size: 14px;
+            color: black;
+            padding: 5px;
+        }
+
+        .desc-list {
+            list-style-type: disc;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ubah Warna Halaman</h2>
+        <hr>
+        <div class="form-group">
+            <label>Pilih Warna Latar Belakang:</label>
+            <select id="bg-color">
+                <option value="red">Merah</option>
+                <option value="blue">Biru</option>
+                <option value="green">Hijau</option>
+                <option value="yellow">Kuning</option>
+                <option value="white">Putih</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Pilih Warna Tombol:</label>
+            <select id="btn-color">
+                <option value="red">Merah</option>
+                <option value="blue">Biru</option>
+                <option value="green">Hijau</option>
+                <option value="yellow">Kuning</option>
+                <option value="white">Putih</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Pilih Warna Teks:</label>
+            <select id="text-color">
+                <option value="red">Merah</option>
+                <option value="blue">Biru</option>
+                <option value="green">Hijau</option>
+                <option value="yellow">Kuning</option>
+                <option value="white">Putih</option>
+            </select>
+        </div>
+        <button id="change-btn" onclick="GantiWarna()">Ganti Warna</button>
+        <div id="output-text"></div>
+    </div>
+    <div class="description-section">
+        <div class="desc-title">Page Modifier</div>
+        <p class="desc-text">Pada tugas ini, Anda diminta untuk membuat form yang berfungsi untuk mengubah elemen dalam halaman web.</p>
+        <p class="desc-text">Berikut ini fungsi setiap field:</p>
+        <ul class="desc-list desc-text">
+            <li><b>Latar Belakang</b> - Mengubah warna body</li>
+            <li><b>Tombol</b> - Mengubah warna tombol</li>
+            <li><b>Teks</b> - Mengubah warna teks yang muncul ketika tombol diklik, teks yang muncul harus sesuai dengan warna teks yang dipilih. Misalnya memilih warna teks hijau, maka teks yang muncul "Ini hijau"</li>
+        </ul>
+        <p class="desc-text">Warna default halamannya adalah putih dengan tombol biru. </p>
+    </div>
+    <script>
+        function GantiWarna() {
+            const bgColor = document.getElementById('bg-color').value;
+            const btnColor = document.getElementById('btn-color').value;
+            const textColor = document.getElementById('text-color').value;
+            const outputDiv = document.getElementById('output-text');
+            const button = document.getElementById('change-btn');
+
+            document.body.style.backgroundColor = bgColor;
+            button.style.backgroundColor = btnColor;
+
+            let NamaWarna = "";
+            switch(textColor) {
+                case 'red': NamaWarna = "merah"; break;
+                case 'blue': NamaWarna = "biru"; break;
+                case 'green': NamaWarna = "hijau"; break;
+                case 'yellow': NamaWarna = "kuning"; break;
+                case 'white': NamaWarna = "putih"; break;
+            }
+
+            outputDiv.textContent = "Ini " + NamaWarna;
+            outputDiv.style.color = textColor;
+        }
+    </script>
+</body>
+</html>
